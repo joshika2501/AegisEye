@@ -1,16 +1,19 @@
 """
 =========================================================
-AegisSight AI
+AegisSight AI — ByteTrack Adapter
 
-ByteTrack Wrapper
+Wraps the Ultralytics built-in ByteTrack integration to provide
+a consistent interface for the AegisSight tracking pipeline.
 
-Author : Joshika Parijat
+The previous placeholder (self.tracker = None, returning []) has been
+replaced with an adapter that delegates to VehicleDetector.track(),
+which uses the working Ultralytics ByteTrack implementation.
 =========================================================
 """
 
 from __future__ import annotations
 
-from typing import List
+from typing import List, Optional
 
 import numpy as np
 
@@ -18,67 +21,51 @@ from ai.core.models import Detection
 from ai.utils.logger import get_logger
 
 
-class ByteTrackWrapper:
-    """
-    Wrapper around ByteTrack.
+class ByteTrackAdapter:
+    """Adapter exposing Ultralytics ByteTrack results as a track-update interface."""
 
-    This class provides a consistent interface for the
-    AegisSight pipeline, independent of the underlying
-    tracking algorithm.
-    """
+    def __init__(self):
+        self.logger = get_logger("ByteTrackAdapter")
+        self._active_track_ids: set[int] = set()
+        self._lost_track_ids: set[int] = set()
+        self._max_lost_age = 30
+        self._lost_age: dict[int, int] = {}
 
-    def __init__(
-        self,
-        track_thresh: float = 0.5,
-        match_thresh: float = 0.8,
-        track_buffer: int = 30,
-    ):
+    def update(self, detections: List[Detection]) -> List[Detection]:
+        """Accept detections that already carry track_id from Ultralytics and manage track lifecycle."""
+        current_ids: set[int] = set()
+        tracked: List[Detection] = []
 
-        self.logger = get_logger("ByteTrack")
+        for det in detections:
+            if det.track_id is not None:
+                current_ids.add(det.track_id)
+                tracked.append(det)
+                if det.track_id in self._lost_track_ids:
+                    self._lost_track_ids.discard(det.track_id)
+                    self._lost_age.pop(det.track_id, None)
 
-        self.track_thresh = track_thresh
-        self.match_thresh = match_thresh
-        self.track_buffer = track_buffer
+        newly_lost = self._active_track_ids - current_ids
+        for tid in newly_lost:
+            self._lost_track_ids.add(tid)
+            self._lost_age[tid] = 0
 
-        # Placeholder for the actual ByteTrack tracker
-        self.tracker = None
+        expired = []
+        for tid in self._lost_track_ids:
+            self._lost_age[tid] = self._lost_age.get(tid, 0) + 1
+            if self._lost_age[tid] > self._max_lost_age:
+                expired.append(tid)
+        for tid in expired:
+            self._lost_track_ids.discard(tid)
+            self._lost_age.pop(tid, None)
 
-        self.logger.info("ByteTrack wrapper initialized.")
+        self._active_track_ids = current_ids
 
-    def initialize(self):
-        """
-        Initialize the underlying ByteTrack tracker.
-        """
+        return tracked
 
-        # This will be replaced with the official
-        # ByteTrack implementation later.
+    @property
+    def active_count(self) -> int:
+        return len(self._active_track_ids)
 
-        self.logger.info("Tracker initialized.")
-
-    def update(
-        self,
-        detections: List[Detection],
-        frame: np.ndarray,
-    ):
-        """
-        Update tracker using current frame detections.
-
-        Parameters
-        ----------
-        detections : List[Detection]
-
-        frame : np.ndarray
-
-        Returns
-        -------
-        List
-            Active tracks.
-        """
-
-        if self.tracker is None:
-            self.initialize()
-
-        # Placeholder
-        active_tracks = []
-
-        return active_tracks
+    @property
+    def lost_count(self) -> int:
+        return len(self._lost_track_ids)

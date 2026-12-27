@@ -14,7 +14,6 @@ from typing import List
 
 import numpy as np
 
-from ai.embedding.preprocess import ImagePreprocessor
 from ai.embedding.dinov2_encoder import DINOv2Encoder
 
 
@@ -22,24 +21,10 @@ class FeatureExtractor:
     """
     High-level feature extraction interface.
 
-    Pipeline
-    --------
-    Vehicle Crop
-            │
-            ▼
-    Preprocess
-            │
-            ▼
-    DINOv2
-            │
-            ▼
-    Feature Vector
+    Pipeline: Vehicle Crop → DINOv2 → L2-normalized feature vector (768-dim)
     """
 
     def __init__(self):
-
-        self.preprocessor = ImagePreprocessor()
-
         self.encoder = DINOv2Encoder()
 
     def extract(
