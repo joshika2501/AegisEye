@@ -47,6 +47,9 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
+      - name: Ensure Maven wrapper is executable
+        run: chmod +x mvnw
+
       - name: Build and test
         env:
           DB_URL: jdbc:postgresql://localhost:5432/aegissight_test
@@ -80,6 +83,9 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
+
+      - name: Ensure Maven wrapper is executable
+        run: chmod +x mvnw
 
       - name: Check for dependency updates
         run: ./mvnw -B versions:display-dependency-updates --no-transfer-progress 2>&1 | tail -50
