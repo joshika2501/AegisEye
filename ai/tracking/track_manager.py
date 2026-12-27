@@ -14,7 +14,6 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 import numpy as np
-
 from ai.utils.logger import get_logger
 
 
@@ -63,9 +62,7 @@ class TrackManager:
 
         self.tracks[track.track_id] = track
 
-        self.logger.info(
-            f"New Track Added : {track.track_id}"
-        )
+        self.logger.info(f"New Track Added : {track.track_id}")
 
     def update_track(
         self,
@@ -99,12 +96,9 @@ class TrackManager:
     ):
 
         if track_id in self.tracks:
-
             del self.tracks[track_id]
 
-            self.logger.info(
-                f"Track Removed : {track_id}"
-            )
+            self.logger.info(f"Track Removed : {track_id}")
 
     def get_track(
         self,
@@ -125,6 +119,4 @@ class TrackManager:
 
         self.tracks.clear()
 
-        self.logger.info(
-            "All tracks cleared."
-        )
+        self.logger.info("All tracks cleared.")

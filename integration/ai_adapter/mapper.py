@@ -47,8 +47,7 @@ def build_detection_payload(
 
     class_counts = Counter(detection.class_name for detection in detections)
     class_summary = ", ".join(
-        f"{count} {name}{'s' if count != 1 else ''}"
-        for name, count in sorted(class_counts.items())
+        f"{count} {name}{'s' if count != 1 else ''}" for name, count in sorted(class_counts.items())
     )
     event_summary = summary or f"{class_summary} detected by the vision pipeline."
 
@@ -59,6 +58,8 @@ def build_detection_payload(
         "severity": severity_for_risk(risk_score),
         "vehicleCount": len(detections),
         "riskScore": risk_score,
-        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "timestamp": datetime.now(timezone.utc)
+        .isoformat(timespec="seconds")
+        .replace("+00:00", "Z"),
         "summary": event_summary,
     }

@@ -1,6 +1,6 @@
-import cv2
 import os
 
+import cv2
 from ai.detection.detector import VehicleDetector
 
 
@@ -11,7 +11,6 @@ def main():
     image_path = "sample_data/road.jpg"
 
     if not os.path.exists(image_path):
-
         print(f"Image not found: {image_path}")
 
         return
@@ -19,7 +18,6 @@ def main():
     frame = cv2.imread(image_path)
 
     if frame is None:
-
         print("OpenCV could not read the image.")
 
         return
@@ -31,7 +29,6 @@ def main():
     print("=" * 60)
 
     for detection in detections:
-
         print(f"Track ID   : {detection.track_id}")
         print(f"Vehicle    : {detection.class_name}")
         print(f"Confidence : {detection.confidence:.3f}")

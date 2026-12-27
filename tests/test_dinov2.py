@@ -1,5 +1,4 @@
 import cv2
-
 from ai.embedding.dinov2_encoder import DINOv2Encoder
 
 

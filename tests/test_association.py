@@ -1,5 +1,4 @@
 import numpy as np
-
 from ai.crossview.association import AssociationEngine
 from ai.tracking.track_manager import VehicleTrack
 
@@ -7,39 +6,25 @@ from ai.tracking.track_manager import VehicleTrack
 def main():
 
     track_a = VehicleTrack(
-
         track_id=1,
-
         class_name="car",
-
         confidence=0.98,
-
         embedding=np.random.rand(768),
-
     )
 
     track_b = VehicleTrack(
-
         track_id=8,
-
         class_name="car",
-
         confidence=0.96,
-
         embedding=np.random.rand(768),
-
     )
 
     engine = AssociationEngine()
 
     result = engine.associate(
-
         source_track=track_a,
-
         target_track=track_b,
-
         similarity=0.95,
-
     )
 
     print("=" * 60)

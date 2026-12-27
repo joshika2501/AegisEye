@@ -14,11 +14,10 @@ from typing import Union
 import numpy as np
 import torch
 import torch.nn.functional as F
-from PIL import Image
-from transformers import AutoImageProcessor, Dinov2Model
-
 from ai.utils.device import get_device
 from ai.utils.logger import get_logger
+from PIL import Image
+from transformers import AutoImageProcessor, Dinov2Model
 
 
 class DINOv2Encoder:
@@ -79,10 +78,7 @@ class DINOv2Encoder:
             return_tensors="pt",
         )
 
-        inputs = {
-            k: v.to(self.device)
-            for k, v in inputs.items()
-        }
+        inputs = {k: v.to(self.device) for k, v in inputs.items()}
 
         outputs = self.model(**inputs)
 
@@ -108,7 +104,6 @@ class DINOv2Encoder:
         pil_images = []
 
         for img in images:
-
             if isinstance(img, np.ndarray):
                 img = Image.fromarray(img[:, :, ::-1])
 
@@ -119,10 +114,7 @@ class DINOv2Encoder:
             return_tensors="pt",
         )
 
-        inputs = {
-            k: v.to(self.device)
-            for k, v in inputs.items()
-        }
+        inputs = {k: v.to(self.device) for k, v in inputs.items()}
 
         outputs = self.model(**inputs)
 

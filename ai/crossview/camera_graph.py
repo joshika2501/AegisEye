@@ -38,7 +38,6 @@ class CameraGraph:
             self.graph[source].append(destination)
 
         if bidirectional:
-
             if source not in self.graph[destination]:
                 self.graph[destination].append(source)
 

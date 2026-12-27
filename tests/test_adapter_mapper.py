@@ -1,7 +1,6 @@
 """Tests for the AI adapter payload mapper."""
 
 import pytest
-
 from ai.core.models import BoundingBox, Detection
 from integration.ai_adapter.mapper import build_detection_payload, severity_for_risk
 
@@ -64,7 +63,9 @@ class TestBuildDetectionPayload:
     def test_requires_source_id(self):
         det = Detection(
             bbox=BoundingBox(x1=10, y1=20, x2=100, y2=200),
-            confidence=0.9, class_id=2, class_name="car",
+            confidence=0.9,
+            class_id=2,
+            class_name="car",
         )
         with pytest.raises(ValueError, match="source_id"):
             build_detection_payload(

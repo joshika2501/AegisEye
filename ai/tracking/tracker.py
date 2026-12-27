@@ -17,7 +17,6 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 import numpy as np
-
 from ai.core.models import Detection, FeatureRecord, VehicleCrop
 from ai.crossview.faiss_index import FAISSIndex
 from ai.crossview.matcher import CrossViewMatcher
@@ -30,6 +29,7 @@ from ai.utils.logger import get_logger
 @dataclass
 class TrackingResult:
     """Structured result for one frame processed through the tracking pipeline."""
+
     detections: List[Detection] = field(default_factory=list)
     tracked_detections: List[Detection] = field(default_factory=list)
     crops: List[VehicleCrop] = field(default_factory=list)
@@ -76,6 +76,7 @@ class TrackingPipeline:
         if self._enable_embedding:
             try:
                 from ai.embedding.feature_extractor import FeatureExtractor
+
                 self.encoder = FeatureExtractor()
             except Exception as e:
                 self.logger.warning(f"Embedding disabled: {e}")
@@ -106,16 +107,18 @@ class TrackingPipeline:
         for det in tracked:
             existing = self.track_manager.get_track(det.track_id)
             if existing is None:
-                self.track_manager.add_track(VehicleTrack(
-                    track_id=det.track_id,
-                    class_name=det.class_name,
-                    confidence=det.confidence,
-                    first_frame=frame_id or 0,
-                    last_frame=frame_id or 0,
-                    first_camera=self.camera_id,
-                    last_camera=self.camera_id,
-                    history=[det.bbox.center],
-                ))
+                self.track_manager.add_track(
+                    VehicleTrack(
+                        track_id=det.track_id,
+                        class_name=det.class_name,
+                        confidence=det.confidence,
+                        first_frame=frame_id or 0,
+                        last_frame=frame_id or 0,
+                        first_camera=self.camera_id,
+                        last_camera=self.camera_id,
+                        history=[det.bbox.center],
+                    )
+                )
             else:
                 self.track_manager.update_track(
                     track_id=det.track_id,
@@ -151,8 +154,12 @@ class TrackingPipeline:
                         embedding=embedding,
                         confidence=crop.detection.confidence,
                         frame_id=frame_id,
-                        bbox=(crop.detection.bbox.x1, crop.detection.bbox.y1,
-                              crop.detection.bbox.x2, crop.detection.bbox.y2),
+                        bbox=(
+                            crop.detection.bbox.x1,
+                            crop.detection.bbox.y1,
+                            crop.detection.bbox.x2,
+                            crop.detection.bbox.y2,
+                        ),
                     )
                     if self._enable_crossview:
                         self.faiss_index.add(record)

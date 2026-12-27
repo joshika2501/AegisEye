@@ -20,11 +20,9 @@ Limitations:
 from __future__ import annotations
 
 import os
-from dataclasses import asdict
 from typing import Any, Dict, Optional
 
 import numpy as np
-
 from ai.core.models import Detection
 from ai.detection.detector import VehicleDetector
 from ai.detection.vehicle_crop import VehicleCropper

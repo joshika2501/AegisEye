@@ -55,35 +55,9 @@ class TemporalFilter:
         gap = target_timestamp - source_timestamp
 
         if gap < self.minimum_gap:
-
-            return TemporalResult(
-
-                valid=False,
-
-                time_gap=gap,
-
-                reason="Vehicle appeared too quickly."
-
-            )
+            return TemporalResult(valid=False, time_gap=gap, reason="Vehicle appeared too quickly.")
 
         if gap > self.maximum_gap:
+            return TemporalResult(valid=False, time_gap=gap, reason="Vehicle appeared too late.")
 
-            return TemporalResult(
-
-                valid=False,
-
-                time_gap=gap,
-
-                reason="Vehicle appeared too late."
-
-            )
-
-        return TemporalResult(
-
-            valid=True,
-
-            time_gap=gap,
-
-            reason="Temporal constraint satisfied."
-
-        )
+        return TemporalResult(valid=True, time_gap=gap, reason="Temporal constraint satisfied.")

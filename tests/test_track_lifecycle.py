@@ -1,8 +1,5 @@
 """Tests for tracking lifecycle: ByteTrackAdapter + TrackManager."""
 
-import numpy as np
-import pytest
-
 from ai.core.models import BoundingBox, Detection
 from ai.tracking.bytetrack import ByteTrackAdapter
 from ai.tracking.track_manager import TrackManager, VehicleTrack

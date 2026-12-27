@@ -1,13 +1,10 @@
 """Tests for cross-view matching and association."""
 
-import time
 import numpy as np
-import pytest
-
 from ai.core.models import FeatureRecord, MatchResult
+from ai.crossview.association import AssociationEngine
 from ai.crossview.matcher import CrossViewMatcher
 from ai.crossview.temporal_filter import TemporalFilter
-from ai.crossview.association import AssociationEngine, AssociationResult
 from ai.tracking.track_manager import VehicleTrack
 
 
@@ -15,8 +12,10 @@ class TestCrossViewMatcher:
     def test_confirmed_match(self):
         matcher = CrossViewMatcher(confirmed_threshold=0.92, probable_threshold=0.80)
         record = FeatureRecord(
-            vehicle_id="car_1", camera_id="CCTV_01",
-            timestamp=0, embedding=np.zeros(768, dtype=np.float32),
+            vehicle_id="car_1",
+            camera_id="CCTV_01",
+            timestamp=0,
+            embedding=np.zeros(768, dtype=np.float32),
         )
         candidates = [MatchResult(record=record, score=0.95)]
         result = matcher.match(candidates)
@@ -26,8 +25,10 @@ class TestCrossViewMatcher:
     def test_probable_match(self):
         matcher = CrossViewMatcher()
         record = FeatureRecord(
-            vehicle_id="car_1", camera_id="CCTV_01",
-            timestamp=0, embedding=np.zeros(768, dtype=np.float32),
+            vehicle_id="car_1",
+            camera_id="CCTV_01",
+            timestamp=0,
+            embedding=np.zeros(768, dtype=np.float32),
         )
         candidates = [MatchResult(record=record, score=0.85)]
         result = matcher.match(candidates)
@@ -36,8 +37,10 @@ class TestCrossViewMatcher:
     def test_no_match(self):
         matcher = CrossViewMatcher()
         record = FeatureRecord(
-            vehicle_id="car_1", camera_id="CCTV_01",
-            timestamp=0, embedding=np.zeros(768, dtype=np.float32),
+            vehicle_id="car_1",
+            camera_id="CCTV_01",
+            timestamp=0,
+            embedding=np.zeros(768, dtype=np.float32),
         )
         candidates = [MatchResult(record=record, score=0.5)]
         result = matcher.match(candidates)

@@ -4,17 +4,11 @@ from ai.tracking.history import TrackHistory
 def main():
 
     history = [
-
         (100, 200),
-
         (105, 204),
-
         (110, 208),
-
         (118, 215),
-
         (126, 223),
-
     ]
 
     print("=" * 60)

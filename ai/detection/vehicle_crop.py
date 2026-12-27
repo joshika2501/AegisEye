@@ -11,9 +11,9 @@ Description:
 """
 
 from typing import List
+
 import cv2
 import numpy as np
-
 from ai.core.models import Detection, VehicleCrop
 
 
@@ -36,7 +36,6 @@ class VehicleCropper:
         height, width = frame.shape[:2]
 
         for detection in detections:
-
             box = detection.bbox
 
             x1 = max(0, box.x1)
@@ -69,10 +68,7 @@ class VehicleCropper:
         os.makedirs(output_dir, exist_ok=True)
 
         for index, crop in enumerate(crops):
-
-            filename = (
-                f"{output_dir}/vehicle_{index}.jpg"
-            )
+            filename = f"{output_dir}/vehicle_{index}.jpg"
 
             cv2.imwrite(
                 filename,

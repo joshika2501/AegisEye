@@ -49,9 +49,7 @@ class AssociationEngine:
 
         self.similarity_threshold = similarity_threshold
 
-        self.logger.info(
-            f"Association threshold = {similarity_threshold}"
-        )
+        self.logger.info(f"Association threshold = {similarity_threshold}")
 
     def associate(
         self,
@@ -61,42 +59,22 @@ class AssociationEngine:
     ) -> AssociationResult:
 
         if similarity >= self.similarity_threshold:
-
-            self.logger.info(
-                f"Track {source_track.track_id} "
-                f"matched with "
-                f"{target_track.track_id}"
-            )
+            self.logger.info(f"Track {source_track.track_id} matched with {target_track.track_id}")
 
             return AssociationResult(
-
                 matched=True,
-
                 confidence=similarity,
-
                 reason="Appearance similarity above threshold.",
-
                 source_track=source_track,
-
                 target_track=target_track,
-
             )
 
-        self.logger.info(
-            f"Track {source_track.track_id} "
-            f"not associated."
-        )
+        self.logger.info(f"Track {source_track.track_id} not associated.")
 
         return AssociationResult(
-
             matched=False,
-
             confidence=similarity,
-
             reason="Similarity below threshold.",
-
             source_track=source_track,
-
             target_track=target_track,
-
         )

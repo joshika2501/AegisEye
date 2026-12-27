@@ -62,36 +62,22 @@ class CrossViewMatcher:
         """
 
         if len(candidates) == 0:
-
-            return {
-                "status": "NO_MATCH",
-                "best_match": None,
-                "score": 0.0,
-                "candidates": []
-            }
+            return {"status": "NO_MATCH", "best_match": None, "score": 0.0, "candidates": []}
 
         best = candidates[0]
 
         if best.score >= self.confirmed_threshold:
-
             status = "CONFIRMED_MATCH"
 
         elif best.score >= self.probable_threshold:
-
             status = "PROBABLE_MATCH"
 
         else:
-
             status = "NO_MATCH"
 
         return {
-
             "status": status,
-
             "best_match": best.record,
-
             "score": best.score,
-
-            "candidates": candidates
-
+            "candidates": candidates,
         }

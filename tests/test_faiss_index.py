@@ -1,9 +1,9 @@
 """Tests for FAISS index operations."""
 
 import time
+
 import numpy as np
 import pytest
-
 from ai.core.models import FeatureRecord
 from ai.crossview.faiss_index import FAISSIndex
 

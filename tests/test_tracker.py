@@ -1,5 +1,4 @@
 import numpy as np
-
 from ai.tracking.tracker import TrackingPipeline
 
 
@@ -9,9 +8,7 @@ def main():
 
     frame = np.zeros((720, 1280, 3), dtype=np.uint8)
 
-    crops = [
-        np.zeros((224, 224, 3), dtype=np.uint8)
-    ]
+    crops = [np.zeros((224, 224, 3), dtype=np.uint8)]
 
     results = pipeline.process(
         detections=[],

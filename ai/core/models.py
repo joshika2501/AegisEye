@@ -10,12 +10,13 @@ Author: Joshika Parijat
 
 from dataclasses import dataclass, field
 from typing import List, Optional
-import numpy as np
 
+import numpy as np
 
 # --------------------------------------------------------
 # Bounding Box
 # --------------------------------------------------------
+
 
 @dataclass
 class BoundingBox:
@@ -44,6 +45,7 @@ class BoundingBox:
 # Vehicle Detection
 # --------------------------------------------------------
 
+
 @dataclass
 class Detection:
     """
@@ -68,7 +70,6 @@ class Detection:
 # --------------------------------------------------------
 @dataclass
 class VehicleCrop:
-
     image: np.ndarray
 
     detection: Detection
@@ -78,9 +79,9 @@ class VehicleCrop:
 # Feature Embedding
 # --------------------------------------------------------
 
+
 @dataclass
 class FeatureEmbedding:
-
     vector: np.ndarray
 
     detection: Detection
@@ -92,9 +93,9 @@ class FeatureEmbedding:
 # Cross View Match
 # --------------------------------------------------------
 
+
 @dataclass
 class CrossViewMatch:
-
     cctv_track_id: int
 
     drone_track_id: int
@@ -108,9 +109,9 @@ class CrossViewMatch:
 # Tracking State
 # --------------------------------------------------------
 
+
 @dataclass
 class TrackState:
-
     track_id: int
 
     bbox: BoundingBox
@@ -128,9 +129,9 @@ class TrackState:
 # Predicted Position
 # --------------------------------------------------------
 
+
 @dataclass
 class PredictedPosition:
-
     x: float
 
     y: float
@@ -142,9 +143,9 @@ class PredictedPosition:
 # Navigation Waypoint
 # --------------------------------------------------------
 
+
 @dataclass
 class Waypoint:
-
     latitude: float
 
     longitude: float
@@ -156,9 +157,9 @@ class Waypoint:
 # Drone Route
 # --------------------------------------------------------
 
+
 @dataclass
 class DroneRoute:
-
     vehicle_id: int
 
     waypoints: List[Waypoint] = field(default_factory=list)
@@ -168,15 +169,15 @@ class DroneRoute:
 # AI Output
 # --------------------------------------------------------
 
+
 @dataclass
 class AIResult:
-
     detections: List[Detection]
 
     matches: List[CrossViewMatch]
 
     routes: List[DroneRoute]
-    
+
 
 # ---------------------------------------------------------
 # Feature index record and search result

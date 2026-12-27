@@ -13,9 +13,7 @@ which uses the working Ultralytics ByteTrack implementation.
 
 from __future__ import annotations
 
-from typing import List, Optional
-
-import numpy as np
+from typing import List
 
 from ai.core.models import Detection
 from ai.utils.logger import get_logger

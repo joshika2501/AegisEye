@@ -11,16 +11,15 @@ Description:
 =========================================================
 """
 
-from typing import List
 import os
+from typing import List
 
 import cv2
-from ultralytics import YOLO
-
 from ai.configs.config_loader import ConfigLoader
 from ai.core.models import BoundingBox, Detection
 from ai.utils.device import get_device
 from ai.utils.logger import get_logger
+from ultralytics import YOLO
 
 
 class VehicleDetector:
@@ -49,30 +48,17 @@ class VehicleDetector:
             self.config.get("detector", "model"),
         )
 
-        self.confidence = self.config.get(
-            "detector",
-            "confidence"
-        )
+        self.confidence = self.config.get("detector", "confidence")
 
-        self.iou = self.config.get(
-            "detector",
-            "iou"
-        )
+        self.iou = self.config.get("detector", "iou")
 
-        self.max_det = self.config.get(
-            "detector",
-            "max_detections"
-        )
+        self.max_det = self.config.get("detector", "max_detections")
 
-        self.logger.info(
-            f"Loading YOLO model: {self.model_name}"
-        )
+        self.logger.info(f"Loading YOLO model: {self.model_name}")
 
         self.model = YOLO(self.model_name)
 
-        self.logger.info(
-            f"Running on device: {self.device}"
-        )
+        self.logger.info(f"Running on device: {self.device}")
 
     def detect(
         self,
@@ -92,12 +78,10 @@ class VehicleDetector:
         detections = []
 
         for result in results:
-
             if result.boxes is None:
                 continue
 
             for box in result.boxes:
-
                 class_id = int(box.cls.item())
 
                 class_name = self.model.names[class_id]
@@ -113,31 +97,21 @@ class VehicleDetector:
                 )
 
                 detections.append(
-
                     Detection(
-
                         bbox=BoundingBox(
                             x1=x1,
                             y1=y1,
                             x2=x2,
                             y2=y2,
                         ),
-
                         confidence=confidence,
-
                         class_id=class_id,
-
                         class_name=class_name,
-
                         frame_id=frame_id,
-
                     )
-
                 )
 
-        self.logger.info(
-            f"{len(detections)} vehicle(s) detected."
-        )
+        self.logger.info(f"{len(detections)} vehicle(s) detected.")
 
         return detections
 
@@ -147,7 +121,6 @@ class VehicleDetector:
         frame_id=None,
         persist=True,
     ) -> List[Detection]:
-
         """
         Detect and track vehicles using
         YOLO11 + ByteTrack.
@@ -167,12 +140,10 @@ class VehicleDetector:
         detections = []
 
         for result in results:
-
             if result.boxes is None:
                 continue
 
             for box in result.boxes:
-
                 class_id = int(box.cls.item())
 
                 class_name = self.model.names[class_id]
@@ -190,37 +161,25 @@ class VehicleDetector:
                 track_id = None
 
                 if box.id is not None:
-
                     track_id = int(box.id.item())
 
                 detections.append(
-
                     Detection(
-
                         bbox=BoundingBox(
                             x1=x1,
                             y1=y1,
                             x2=x2,
                             y2=y2,
                         ),
-
                         confidence=confidence,
-
                         class_id=class_id,
-
                         class_name=class_name,
-
                         frame_id=frame_id,
-
                         track_id=track_id,
-
                     )
-
                 )
 
-        self.logger.info(
-            f"{len(detections)} tracked vehicle(s)."
-        )
+        self.logger.info(f"{len(detections)} tracked vehicle(s).")
 
         return detections
 
@@ -233,7 +192,6 @@ class VehicleDetector:
         image = frame.copy()
 
         for detection in detections:
-
             box = detection.bbox
 
             cv2.rectangle(
@@ -245,19 +203,12 @@ class VehicleDetector:
             )
 
             if detection.track_id is not None:
-
                 label = (
-                    f"ID {detection.track_id} | "
-                    f"{detection.class_name} "
-                    f"{detection.confidence:.2f}"
+                    f"ID {detection.track_id} | {detection.class_name} {detection.confidence:.2f}"
                 )
 
             else:
-
-                label = (
-                    f"{detection.class_name} "
-                    f"{detection.confidence:.2f}"
-                )
+                label = f"{detection.class_name} {detection.confidence:.2f}"
 
             cv2.putText(
                 image,

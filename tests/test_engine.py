@@ -1,5 +1,4 @@
 import cv2
-
 from ai.engine import AegisSightEngine
 
 
@@ -10,10 +9,7 @@ def main():
     image = cv2.imread("sample_data/road.jpg")
 
     if image is None:
-
-        raise FileNotFoundError(
-            "sample_data/road.jpg not found."
-        )
+        raise FileNotFoundError("sample_data/road.jpg not found.")
 
     result = engine.process(image)
 
