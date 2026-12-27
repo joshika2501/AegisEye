@@ -1,9 +1,11 @@
+
 package com.aegissight.auth.domain.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
 import java.time.Instant;
 import java.util.UUID;
 
@@ -22,6 +24,9 @@ public class User {
 
     @Column(name = "display_name")
     private String displayName;
+
+    @Column(name = "firebase_uid", length = 128, unique = true)
+    private String firebaseUid;
 
     @Column(nullable = false)
     private String role;
@@ -64,6 +69,14 @@ public class User {
         return displayName;
     }
 
+    public String getFirebaseUid() {
+        return firebaseUid;
+    }
+
+    public void setFirebaseUid(String firebaseUid) {
+        this.firebaseUid = firebaseUid;
+    }
+
     public String getRole() {
         return role;
     }
@@ -72,3 +85,4 @@ public class User {
         return createdAt;
     }
 }
+

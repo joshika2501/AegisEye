@@ -1,3 +1,4 @@
+
 package com.aegissight.auth.domain.repository;
 
 import com.aegissight.auth.domain.entity.User;
@@ -12,6 +13,8 @@ public interface UserRepository {
     Optional<User> findById(UUID id);
 
     boolean existsByUsername(String username);
+
+    Optional<User> findByFirebaseUid(String firebaseUid);
 
     User save(User user);
 }

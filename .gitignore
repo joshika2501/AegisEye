@@ -30,10 +30,7 @@ runs/
 .DS_Store
 Thumbs.db
 
-# Testing
-.pytest_cache/
-
-# Environment
+# Environment files
 .env
 .env.*
 !.env.example
@@ -47,10 +44,10 @@ frontend/dist/
 
 # Local inspection and runtime artifacts
 .tmp-ai-inspect/
-outputs/
-runs/
-logs/
 
 # Do not add new dataset files in normal source commits; already tracked files remain tracked.
 datasets/*
 !datasets/README.md
+
+# Project-specific ignores
+/core-backend/HashPassword.java
