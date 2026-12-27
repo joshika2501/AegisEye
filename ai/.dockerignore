@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pt
+*.pth
+*.log
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+venv/
+.venv/
+.git/
+.idea/
+.vscode/
+datasets/
+outputs/
+runs/

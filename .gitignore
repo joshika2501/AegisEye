@@ -49,5 +49,21 @@ frontend/dist/
 datasets/*
 !datasets/README.md
 
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Service account and credential files
+service-account*.json
+google-credentials*.json
+*-credentials.json
+
+# Local secret directories
+.secrets/
+
 # Project-specific ignores
 /core-backend/HashPassword.java
