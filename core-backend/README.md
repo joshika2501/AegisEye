@@ -66,7 +66,9 @@ Create the PostgreSQL database and user, then start the application. Flyway appl
 Default seeded operator:
 
 - Username: `operator@aegissight.local`
-- Password: `password123`
+- **Account is locked by migration V11.** The insecure default password has been invalidated.
+
+Before using the application, create a secure operator account by adding a new Flyway migration (V12+) that updates the password hash. Use `HashPassword.java` or the `bcrypt` CLI to generate a strong BCrypt hash. Do not commit plaintext passwords.
 
 ## Running Tests
 
@@ -108,9 +110,11 @@ Content-Type: application/json
 ```json
 {
   "username": "operator@aegissight.local",
-  "password": "password123"
+  "password": "<your-operator-password>"
 }
 ```
+
+> The default operator account is locked (V11). You must provision a secure account before logging in. See the Database Setup section above.
 
 Use the returned token on protected calls:
 

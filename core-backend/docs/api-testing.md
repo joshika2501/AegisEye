@@ -12,10 +12,14 @@ Expected: `200 OK`.
 
 ## 2. Login
 
+> The default operator account is locked by migration V11. Before testing,
+> provision a secure operator by adding a Flyway migration (V12+) that sets
+> a strong BCrypt password hash. See `core-backend/README.md` for details.
+
 ```bash
 curl -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username":"operator@aegissight.local","password":"password123"}'
+  -d '{"username":"operator@aegissight.local","password":"<your-operator-password>"}'
 ```
 
 Save `accessToken` from the response.

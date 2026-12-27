@@ -77,7 +77,7 @@ print(result)
 
 # Integration adapter (posts detections to backend)
 SOURCE_ID=CAM_01 AI_EVENT_TYPE=VEHICLE_ANOMALY AI_RISK_SCORE=75 \
-API_USERNAME=operator@aegissight.local API_PASSWORD=password123 \
+API_USERNAME=operator@aegissight.local API_PASSWORD=<your-operator-password> \
 python -m integration.ai_adapter.run_video
 ```
 
