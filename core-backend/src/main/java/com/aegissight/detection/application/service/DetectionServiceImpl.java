@@ -105,9 +105,8 @@ public class DetectionServiceImpl implements DetectionService {
 
     private String generateIncidentCode(Instant timestamp) {
         String datePart = INCIDENT_DATE_FORMAT.format(timestamp);
-        String prefix = "INC-" + datePart + "-";
-        long count = incidentRepository.countByIncidentCodeStartingWith(prefix);
-        return prefix + String.format("%04d", count + 1);
+        String suffix = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        return "INC-" + datePart + "-" + suffix;
     }
 
     private boolean shouldCreateAlert(Severity severity, Integer riskScore) {
