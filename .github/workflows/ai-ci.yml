@@ -1,0 +1,75 @@
+name: AI Pipeline CI
+
+on:
+  push:
+    branches: [main, 'joshika/**']
+    paths:
+      - 'ai/**'
+      - 'tests/**'
+      - 'integration/**'
+      - 'requirements.txt'
+      - '.github/workflows/ai-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ai/**'
+      - 'tests/**'
+      - 'integration/**'
+      - 'requirements.txt'
+      - '.github/workflows/ai-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Lint AI pipeline
+        run: ruff check ai/ integration/ tests/
+
+      - name: Check formatting
+        run: ruff format --check ai/ integration/ tests/
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install -r ai/requirements.txt
+          pip install -r ai/requirements-crossview.txt
+          pip install -r integration/ai_adapter/requirements.txt
+          pip install pytest pytest-cov
+
+      - name: Run tests
+        env:
+          AEGIS_YOLO_MODEL: ""
+          AEGIS_SKIP_MODEL_LOAD: "true"
+        run: python -m pytest tests/ -v --tb=short
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-test-results
+          path: tests/
+          retention-days: 7

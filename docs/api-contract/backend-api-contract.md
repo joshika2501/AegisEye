@@ -145,9 +145,13 @@ Request JSON:
 ```json
 {
   "username": "operator@aegissight.local",
-  "password": "password123"
+  "password": "<your-operator-password>"
 }
 ```
+
+> The default operator account is locked by migration V11. A deployment
+> administrator must provision a secure operator account before login
+> will succeed. See `core-backend/README.md`.
 
 Response JSON `200 OK`:
 

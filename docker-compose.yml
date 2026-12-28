@@ -1,0 +1,65 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: aegissight
+      POSTGRES_USER: aegissight
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env or environment}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegissight"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: core-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/aegissight
+      DB_USERNAME: aegissight
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env or environment}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env or environment}
+      JWT_EXPIRATION_SECONDS: ${JWT_EXPIRATION_SECONDS:-86400}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      BOOTSTRAP_OPERATOR_USERNAME: ${BOOTSTRAP_OPERATOR_USERNAME:-operator@aegissight.local}
+      BOOTSTRAP_OPERATOR_PASSWORD: ${BOOTSTRAP_OPERATOR_PASSWORD:?Set BOOTSTRAP_OPERATOR_PASSWORD in .env or environment}
+      BOOTSTRAP_OPERATOR_DISPLAY_NAME: ${BOOTSTRAP_OPERATOR_DISPLAY_NAME:-AegisSight Operator}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    environment:
+      API_BASE_URL: http://backend:8080
+      API_USERNAME: ${API_USERNAME:-operator@aegissight.local}
+      API_PASSWORD: ${API_PASSWORD:?Set API_PASSWORD in .env or environment}
+      SOURCE_ID: ${SOURCE_ID:-CAM_01}
+      AI_EVENT_TYPE: ${AI_EVENT_TYPE:-VEHICLE_ANOMALY}
+      AI_RISK_SCORE: ${AI_RISK_SCORE:-75}
+      VIDEO_SOURCE: ${VIDEO_SOURCE:-0}
+      SHOW_PREVIEW: "false"
+      AEGIS_YOLO_MODEL: ${AEGIS_YOLO_MODEL:-yolo11x.pt}
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ${MODEL_WEIGHTS_DIR:-./weights}:/app/weights:ro
+
+volumes:
+  pgdata:

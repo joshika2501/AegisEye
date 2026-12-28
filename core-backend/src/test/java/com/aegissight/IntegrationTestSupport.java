@@ -29,7 +29,7 @@ public abstract class IntegrationTestSupport {
                         .content("""
                                 {
                                   "username": "operator@aegissight.local",
-                                  "password": "password123"
+                                  "password": "test-operator-pass"
                                 }
                                 """))
                 .andExpect(status().isOk())

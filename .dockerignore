@@ -1,0 +1,55 @@
+# Root .dockerignore — applies when the AI service builds from repo root context.
+# Keep ai/, integration/, and their requirements files accessible.
+
+.git/
+.github/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Frontend (not needed by AI image)
+frontend/node_modules/
+frontend/dist/
+
+# Backend build artifacts
+core-backend/target/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+
+# Model weights (mounted at runtime, not baked in)
+*.pt
+*.pth
+
+# Datasets, logs, outputs
+datasets/
+logs/
+*.log
+outputs/
+runs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports and docs (not needed in image)
+PHASE_*.md
+docs/

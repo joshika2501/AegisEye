@@ -14,7 +14,6 @@ from typing import List
 
 import faiss
 import numpy as np
-
 from ai.core.models import FeatureRecord, MatchResult
 from ai.utils.logger import get_logger
 
@@ -40,9 +39,7 @@ class FAISSIndex:
         # Maps FAISS indices to FeatureRecord objects
         self.records: List[FeatureRecord] = []
 
-        self.logger.info(
-            f"Initialized FAISS Index (dimension={dimension})"
-        )
+        self.logger.info(f"Initialized FAISS Index (dimension={dimension})")
 
     def add(
         self,
@@ -55,14 +52,11 @@ class FAISSIndex:
         vector = record.embedding.astype(np.float32)
 
         if vector.ndim != 1:
-            raise ValueError(
-                "Embedding must be a 1-D numpy array."
-            )
+            raise ValueError("Embedding must be a 1-D numpy array.")
 
         if vector.shape[0] != self.dimension:
             raise ValueError(
-                f"Expected embedding dimension "
-                f"{self.dimension}, got {vector.shape[0]}"
+                f"Expected embedding dimension {self.dimension}, got {vector.shape[0]}"
             )
 
         # Normalize before indexing
@@ -72,9 +66,7 @@ class FAISSIndex:
 
         self.records.append(record)
 
-        self.logger.info(
-            f"Indexed vehicle: {record.vehicle_id}"
-        )
+        self.logger.info(f"Indexed vehicle: {record.vehicle_id}")
 
     def add_batch(
         self,
@@ -114,42 +106,23 @@ class FAISSIndex:
         query = embedding.astype(np.float32)
 
         if query.ndim != 1:
-            raise ValueError(
-                "Query embedding must be 1-D."
-            )
+            raise ValueError("Query embedding must be 1-D.")
 
         if query.shape[0] != self.dimension:
-            raise ValueError(
-                f"Expected dimension "
-                f"{self.dimension}, got {query.shape[0]}"
-            )
+            raise ValueError(f"Expected dimension {self.dimension}, got {query.shape[0]}")
 
         # Normalize query
         query = query / np.linalg.norm(query)
 
-        scores, indices = self.index.search(
-            query.reshape(1, -1),
-            min(k, self.size())
-        )
+        scores, indices = self.index.search(query.reshape(1, -1), min(k, self.size()))
 
         results: List[MatchResult] = []
 
         for score, idx in zip(scores[0], indices[0]):
-
             if idx < 0:
                 continue
 
-            results.append(
-
-                MatchResult(
-
-                    record=self.records[idx],
-
-                    score=float(score)
-
-                )
-
-            )
+            results.append(MatchResult(record=self.records[idx], score=float(score)))
 
         return results
 

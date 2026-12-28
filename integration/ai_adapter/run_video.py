@@ -5,11 +5,10 @@ import os
 import time
 
 import cv2
-
 from ai.detection.detector import VehicleDetector
+
 from integration.ai_adapter.backend_client import BackendClient
 from integration.ai_adapter.mapper import build_detection_payload
-
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger("aegiseye.ai_adapter")
@@ -47,8 +46,15 @@ def main() -> None:
 
     last_sent = 0.0
     frame_id = 0
-    logger.info("Adapter started for source %s; event type %s, configured risk %s", source_id, event_type, risk_score)
-    logger.warning("Risk score and event type are configured prototype policy, not model-calibrated anomaly output.")
+    logger.info(
+        "Adapter started for source %s; event type %s, configured risk %s",
+        source_id,
+        event_type,
+        risk_score,
+    )
+    logger.warning(
+        "Risk score and event type are configured prototype policy, not model-calibrated anomaly output."
+    )
 
     try:
         while True:
@@ -58,7 +64,10 @@ def main() -> None:
             frame_id += 1
             detections = detector.track(frame, frame_id=frame_id, persist=True)
 
-            if len(detections) >= min_vehicle_count and time.monotonic() - last_sent >= cooldown_seconds:
+            if (
+                len(detections) >= min_vehicle_count
+                and time.monotonic() - last_sent >= cooldown_seconds
+            ):
                 payload = build_detection_payload(
                     source_id=source_id,
                     event_type=event_type,

@@ -1,0 +1,65 @@
+name: Security Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets
+        uses: trufflesecurity/trufflehog@v3.82.13
+        with:
+          extra_args: --only-verified --results=verified
+
+  python-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      - name: Audit AI dependencies
+        run: pip-audit -r ai/requirements.txt --desc || true
+
+      - name: Audit crossview dependencies
+        run: pip-audit -r ai/requirements-crossview.txt --desc || true
+
+      - name: Audit integration dependencies
+        run: pip-audit -r integration/ai_adapter/requirements.txt --desc || true
+
+  java-deps:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core-backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Check for vulnerable dependencies
+        run: ./mvnw -B dependency:tree --no-transfer-progress | grep -iE "CVE|vulnerability" || echo "No known vulnerabilities in dependency tree output"

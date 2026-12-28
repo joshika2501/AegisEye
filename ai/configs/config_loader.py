@@ -3,6 +3,7 @@ Configuration Loader for AegisSight AI
 """
 
 from pathlib import Path
+
 import yaml
 
 

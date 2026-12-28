@@ -28,15 +28,11 @@ class TrackHistory:
         distance = 0.0
 
         for i in range(1, len(history)):
-
             x1, y1 = history[i - 1]
 
             x2, y2 = history[i]
 
-            distance += sqrt(
-                (x2 - x1) ** 2 +
-                (y2 - y1) ** 2
-            )
+            distance += sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
 
         return distance
 
@@ -49,9 +45,7 @@ class TrackHistory:
         if len(history) < 2:
             return 0.0
 
-        distance = TrackHistory.travelled_distance(
-            history
-        )
+        distance = TrackHistory.travelled_distance(history)
 
         time_seconds = len(history) / fps
 

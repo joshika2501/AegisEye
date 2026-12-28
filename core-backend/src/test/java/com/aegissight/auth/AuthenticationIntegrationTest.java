@@ -19,7 +19,7 @@ class AuthenticationIntegrationTest extends IntegrationTestSupport {
                         .content("""
                                 {
                                   "username": "operator@aegissight.local",
-                                  "password": "password123"
+                                  "password": "test-operator-pass"
                                 }
                                 """))
                 .andExpect(status().isOk())
@@ -28,6 +28,19 @@ class AuthenticationIntegrationTest extends IntegrationTestSupport {
                 .andExpect(jsonPath("$.expiresInSeconds").value(86400))
                 .andExpect(jsonPath("$.user.username").value("operator@aegissight.local"))
                 .andExpect(jsonPath("$.user.displayName").value("Control Room Operator"));
+    }
+
+    @Test
+    void loginRejectsOldDefaultPassword() throws Exception {
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType("application/json")
+                        .content("""
+                                {
+                                  "username": "operator@aegissight.local",
+                                  "password": "password123"
+                                }
+                                """))
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

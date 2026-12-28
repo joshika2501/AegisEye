@@ -6,11 +6,8 @@ def main():
     temporal = TemporalFilter()
 
     result = temporal.validate(
-
         source_timestamp=10.0,
-
         target_timestamp=15.2,
-
     )
 
     print("=" * 60)

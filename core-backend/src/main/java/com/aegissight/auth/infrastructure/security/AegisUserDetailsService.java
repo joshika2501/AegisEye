@@ -2,11 +2,13 @@ package com.aegissight.auth.infrastructure.security;
 
 import com.aegissight.auth.domain.entity.User;
 import com.aegissight.auth.domain.repository.UserRepository;
-import java.util.List;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class AegisUserDetailsService implements UserDetailsService {
@@ -23,10 +25,12 @@ public class AegisUserDetailsService implements UserDetailsService {
                 .findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
+        String role = user.getRole() != null ? user.getRole() : "OPERATOR";
+
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())
                 .password(user.getPasswordHash())
-                .authorities(List.of())
+                .authorities(List.of(new SimpleGrantedAuthority("ROLE_" + role)))
                 .build();
     }
 }

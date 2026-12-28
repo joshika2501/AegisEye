@@ -1,5 +1,4 @@
 import numpy as np
-
 from ai.tracking.track_manager import (
     TrackManager,
     VehicleTrack,
@@ -11,31 +10,20 @@ def main():
     manager = TrackManager()
 
     track = VehicleTrack(
-
         track_id=1,
-
         class_name="car",
-
         confidence=0.97,
-
     )
 
     manager.add_track(track)
 
     manager.update_track(
-
         track_id=1,
-
         position=(120, 250),
-
         confidence=0.98,
-
         embedding=np.random.rand(768),
-
         camera="CCTV_01",
-
         frame_id=15,
-
     )
 
     print("=" * 60)
