@@ -15,12 +15,22 @@ function EyeIcon({ hidden }) {
     ) : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6.2 5 12 5s9.5 7 9.5 7-3.7 7-9.5 7S2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></svg>;
 }
 
-function Login({ onTryDemo, theme, setTheme }) {
+function Login({ onTryDemo, onLogin, theme, setTheme }) {
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(true);
     const [message, setMessage] = useState("");
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [submitting, setSubmitting] = useState(false);
 
-    const handleSubmit = (event) => { event.preventDefault(); setMessage("Authentication is unavailable because no backend sign-in endpoint is configured."); };
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        setMessage("");
+        setSubmitting(true);
+        try { await onLogin(username.trim(), password); }
+        catch (error) { setMessage(error.message || "Could not sign in. Check the backend connection and credentials."); }
+        finally { setSubmitting(false); }
+    };
 
     return (
         <main className="login-page">
@@ -38,10 +48,10 @@ function Login({ onTryDemo, theme, setTheme }) {
 
                     <form className="login-form" onSubmit={handleSubmit}>
                         <label className="login-field">
-                            <span>Email Address</span>
+                            <span>Username</span>
                             <span className="login-input-wrap">
                 <MailIcon />
-                <input type="email" name="email" placeholder="Enter your email" autoComplete="email" />
+                <input type="text" name="username" placeholder="Enter your username" autoComplete="username" value={username} onChange={(event) => setUsername(event.target.value)} required />
               </span>
                         </label>
 
@@ -49,7 +59,7 @@ function Login({ onTryDemo, theme, setTheme }) {
                             <span>Password</span>
                             <span className="login-input-wrap">
                 <LockIcon />
-                <input type={showPassword ? "text" : "password"} name="password" placeholder="Enter your password" autoComplete="current-password" />
+                <input type={showPassword ? "text" : "password"} name="password" placeholder="Enter your password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
                 <button className="password-toggle" type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"}>
                   <EyeIcon hidden={showPassword} />
                 </button>
@@ -61,11 +71,11 @@ function Login({ onTryDemo, theme, setTheme }) {
                                 <input type="checkbox" checked={rememberMe} onChange={(event) => setRememberMe(event.target.checked)} />
                                 <span>Remember Me</span>
                             </label>
-                            <a href="#forgot-password" onClick={(event) => { event.preventDefault(); setMessage("Password recovery is unavailable because the authentication service is not connected."); }}>Forgot Password?</a>
+                            <a href="#forgot-password" onClick={(event) => { event.preventDefault(); setMessage("Password recovery is not available from the backend yet."); }}>Forgot Password?</a>
                         </div>
 
-                        <button className="login-submit" type="submit"><LockIcon /> LOGIN</button>
-                        <p className="login-unavailable" role="status">{message || "Authentication service is not connected in this frontend build. Demo mode is isolated in this browser session."}</p>
+                        <button className="login-submit" type="submit" disabled={submitting}><LockIcon /> {submitting ? "SIGNING IN…" : "LOGIN"}</button>
+                        <p className="login-unavailable" role={message ? "alert" : "status"}>{message || "Sign in with an operator account configured in the backend, or use the demo workspace."}</p>
 
                         <div className="login-divider"><span>OR</span></div>
 
