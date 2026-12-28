@@ -123,16 +123,19 @@ cd AegisEye
 
 ### 2. Configure PostgreSQL and backend environment
 
-Create a PostgreSQL database and user for the application. Configure these variables in your terminal or IDE run configuration:
+Create a PostgreSQL database and user for the application. For Docker Compose, copy `.env.example` to `.env` and replace the placeholders. For a direct backend run, configure these variables in your terminal or IDE run configuration:
 
 - `DB_URL` — PostgreSQL JDBC URL
 - `DB_USERNAME` — database username
 - `DB_PASSWORD` — database password
 - `JWT_SECRET` — newly generated private signing secret of at least 32 random bytes
+- `BOOTSTRAP_OPERATOR_USERNAME` and `BOOTSTRAP_OPERATOR_PASSWORD` — optional together; when both are set, the backend creates the first operator or activates the locked seeded operator. Use a unique password of at least 16 characters.
 
 Optional settings include `SERVER_PORT`, `JWT_EXPIRATION_SECONDS`, `CORS_ALLOWED_ORIGINS`, and `JPA_SHOW_SQL`.
 
 Spring Boot does not automatically load a plain `.env` file. Use a fresh JWT signing secret; do not reuse any credential that may have been committed previously.
+
+For Docker Compose, set `API_PASSWORD` to the same value as `BOOTSTRAP_OPERATOR_PASSWORD` unless you point the adapter at another already provisioned account. Keep both values private.
 
 ### 3. Start the backend
 

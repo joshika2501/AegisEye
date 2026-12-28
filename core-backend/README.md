@@ -42,6 +42,8 @@ Optional variables:
 - `JWT_EXPIRATION_SECONDS`: defaults to `86400`
 - `CORS_ALLOWED_ORIGINS`: comma-separated frontend origins
 - `JPA_SHOW_SQL`: defaults to `false`
+- `BOOTSTRAP_OPERATOR_USERNAME` and `BOOTSTRAP_OPERATOR_PASSWORD`: set both to create an operator on first startup, or to replace the known V11 locked seed hash. The password must be at least 16 characters. Existing active accounts are never reset by bootstrap.
+- `BOOTSTRAP_OPERATOR_DISPLAY_NAME`: display name used for a newly created operator; defaults to `Operator`.
 
 The JWT secret is required; the application will not start without it. Do not commit a real secret. The previous signing key was present in a committed configuration file, so use a newly generated secret and invalidate tokens signed with the old key.
 
@@ -63,12 +65,20 @@ Create the PostgreSQL database and user, then start the application. Flyway appl
 .\mvnw.cmd spring-boot:run
 ```
 
-Default seeded operator:
+The V7 migration seeds an operator row, and V11 locks its insecure password. For local or first deployment startup, configure both bootstrap variables. The application will activate the seeded account only when its password hash is the known V11 lock marker; otherwise it will leave existing accounts untouched. If neither variable is set, the backend starts without creating or changing an operator.
+
+Example PowerShell setup:
+
+```powershell
+$env:BOOTSTRAP_OPERATOR_USERNAME = "operator@aegissight.local"
+$env:BOOTSTRAP_OPERATOR_PASSWORD = "replace-with-a-unique-password-at-least-16-characters"
+$env:BOOTSTRAP_OPERATOR_DISPLAY_NAME = "AegisSight Operator"
+```
+
+Default seeded operator username:
 
 - Username: `operator@aegissight.local`
-- **Account is locked by migration V11.** The insecure default password has been invalidated.
-
-Before using the application, create a secure operator account by adding a new Flyway migration (V12+) that updates the password hash. Use `HashPassword.java` or the `bcrypt` CLI to generate a strong BCrypt hash. Do not commit plaintext passwords.
+- The account is initially locked by migration V11. The configured bootstrap password is BCrypt-hashed at startup and never stored in a migration.
 
 ## Running Tests
 
@@ -114,7 +124,7 @@ Content-Type: application/json
 }
 ```
 
-> The default operator account is locked (V11). You must provision a secure account before logging in. See the Database Setup section above.
+> On the first startup, set both bootstrap variables to activate the seeded operator with your private password. Do not use a shared or committed password.
 
 Use the returned token on protected calls:
 
