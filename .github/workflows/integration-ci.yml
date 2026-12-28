@@ -20,6 +20,8 @@ env:
   JWT_SECRET: ci-test-jwt-secret-must-be-at-least-32-bytes-long!!
   API_USERNAME: operator@aegissight.local
   API_PASSWORD: ci-test-operator-password
+  BOOTSTRAP_OPERATOR_USERNAME: operator@aegissight.local
+  BOOTSTRAP_OPERATOR_PASSWORD: ci-test-operator-password
 
 jobs:
   validate-docker:
