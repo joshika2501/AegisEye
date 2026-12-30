@@ -7,14 +7,10 @@ function Sidebar({ page = "dashboard", onNavigate, demo, theme }) {
 
             {/* Sidebar Header */}
             <div className="sidebar-brand">
-                <img
-                    src={theme === "light" ? "/aegiseye-light.png" : "/aegiseye-dark.png"}
-                    alt="AegisEye official logo"
-                    className="brand-logo"
-                />
+                <img className="brand-logo brand-eye-mark" src={theme === "dark" ? "/aegiseye-emblem-cyan.png" : "/aegiseye-emblem.png"} alt="" />
 
                 <div className="brand-text">
-                    <h1 className="sidebar-header">AegisEye</h1>
+                    <h1 className="sidebar-header">AegisEYE</h1>
                     <p className="sidebar-sub-header">
                         Integrated Surveillance System
                     </p>

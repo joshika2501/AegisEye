@@ -84,6 +84,7 @@ function MapSection({ onAddDevice, onSelectDevice, onSelectLocation, picking = f
       <div className="map-heading-actions"><span className="sample-tag">SAMPLE DEVICES</span>{onAddDevice && <button className="primary-button" onClick={onAddDevice}>＋ Add resource</button>}</div>
     </header>}
     <MapFilters region={region} onRegionChange={setRegionOnMap} deviceType={deviceType} onDeviceTypeChange={setDeviceType} blockId={blockId} onBlockChange={setBlockId} blocks={blocks} range={range} onRangeChange={setRangeOnMap} />
+    {compact && <header className="compact-map-heading"><strong>Map View</strong><button type="button" aria-label="Toggle map fullscreen" onClick={() => mapOps.current.fullscreen()}>⛶</button></header>}
     <div className="leaflet-map-wrap">
       {boundaryError && <div className="map-notice" role="status">State boundary could not load. The base map is still available.</div>}
       {picking && <div className="map-notice picking" role="status">Click the map to select coordinates.</div>}

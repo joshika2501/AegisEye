@@ -1,5 +1,5 @@
 import { useState } from "react";
-import cctvDetailImage from "../../assets/dashboard/cctv-detail.png";
+import cctvDetailImage from "../../assets/dashboard/cctv-detail-transparent.png";
 
 function CctvDetails({ onViewAll }) {
     const [camera] = useState({ id: "DEMO-CAM-01", zone: "Karnataka", block: "Unassigned", status: "Sample configured", resolution: "1080p · sample", nightVision: true, coverage: 120, storageLeft: 68 });

@@ -6,7 +6,7 @@ function DashboardInsights({ onViewAlerts }) {
         </section>
         <section className="insight-panel">
             <header><div><h2>Recent zone activity</h2><span>Event stream</span></div><button type="button" onClick={onViewAlerts}>View all</button></header>
-            <div className="insight-empty"><strong>No verified events</strong><p>Recent activity will appear when the alerts service is connected.</p></div>
+            <div className="insight-empty"><span className="empty-chart-icon" aria-hidden="true">≡</span><strong>No verified events</strong><p>Recent activity will appear when the alerts service is connected.</p></div>
         </section>
     </>;
 }

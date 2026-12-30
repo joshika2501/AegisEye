@@ -6,7 +6,7 @@ function CameraThumbnails({ onNavigate }) {
 
             <div className="section-card-header">
                 <span>Sample camera tiles</span>
-                <span className="section-card-link">No streams connected</span>
+                <span className="camera-connection-status">No streams connected</span>
             </div>
 
             <div className="thumbnail-grid">

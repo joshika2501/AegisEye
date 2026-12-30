@@ -14,6 +14,7 @@ function ViewModeToggle({ onChange }) {
                     aria-pressed={mode === "surveillance"}
                     onClick={() => { setMode("surveillance"); onChange?.("surveillance"); }}
                 >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6Z"/><path d="m9 12 2 2 4-5"/></svg>
                     SURVEILLANCE
                 </button>
 
@@ -22,6 +23,7 @@ function ViewModeToggle({ onChange }) {
                     aria-pressed={mode === "monitoring"}
                     onClick={() => { setMode("monitoring"); onChange?.("monitoring"); }}
                 >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M6 16V9 M12 16V4 M18 16v-5"/></svg>
                     MONITORING
                 </button>
             </div>

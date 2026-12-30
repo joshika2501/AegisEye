@@ -6,7 +6,7 @@ const demoDevices = [
     { id: "DEMO-UAV-01", name: "Demo patrol drone", kind: "Drone" },
     { id: "DEMO-CAM-01", name: "Demo traffic camera", kind: "CCTV" },
 ];
-function BellIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>; }
+function BellIcon() { return <svg className="notification-bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M12 2v1" /></svg>; }
 function MailIcon() { return <svg className="communication-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.8" /><path d="m4.5 7 7.5 5.7L19.5 7" /></svg>; }
 function GearIcon() { return <svg className="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.5-1.9-3.3-2.4 1a7.8 7.8 0 0 0-1.7-1L15 3.6h-4l-.4 2.6a7.8 7.8 0 0 0-1.7 1l-2.4-1-1.9 3.3 2 1.5a7.7 7.7 0 0 0 0 2l-2 1.5 1.9 3.3 2.4-1a7.8 7.8 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.8 7.8 0 0 0 1.7-1l2.4 1 1.9-3.3-2-1.5Z" /><circle cx="12" cy="12" r="3" /></svg>; }
 function AlertIcon() { return <svg className="emergency-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 16h14l-1.1-5a6 6 0 0 0-11.8 0L5 16Z" /><path d="M4 19h16M12 2v2M5 5l1.4 1.4M19 5l-1.4 1.4M2 11h2M20 11h2" /></svg>; }

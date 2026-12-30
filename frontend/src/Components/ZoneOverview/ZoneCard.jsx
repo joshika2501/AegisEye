@@ -15,7 +15,7 @@ function ZoneCard({ zone }) {
                 <span className={`zone-card-stat ${threatClass}`}>Threat : {zone.threat}</span>
             </div>
 
-            <div className="zone-ring">
+            <div className="zone-ring" data-activity={zone.activity >= 75 ? "high" : zone.activity >= 50 ? "medium" : "low"}>
                 <svg width="56" height="56" viewBox="0 0 56 56">
                     <circle cx="28" cy="28" r={radius} className="zone-ring-track" />
                     <circle

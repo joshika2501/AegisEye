@@ -1,5 +1,5 @@
 import { useState } from "react";
-import droneDetailImage from "../../assets/dashboard/drone-detail.png";
+import droneDetailImage from "../../assets/dashboard/drone-supplied.png";
 
 function DroneDetails({ onViewAll }) {
     const [drone] = useState({ id: "DEMO-UAV-01", type: "Patrol drone", battery: 92, status: "Sample active", signal: "Sample", altitude: 150, speed: 40, flightTime: 35, cameraOn: true, gpsConnected: true });
