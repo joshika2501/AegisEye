@@ -1846,3 +1846,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,tr
   box-shadow:none;
 }
 .dashboard .navbar-search:focus-within { border-color:var(--blue); }
+
+/* Let search occupy the space before the toolbar actions in both themes. */
+.dashboard .navbar .navbar-search-wrap {
+  flex:1 1 0;
+  min-width:120px;
+}
+.dashboard .navbar .navbar-search { width:100%; }
+.dashboard .navbar .navbar-search,
+.dashboard .navbar .demo-session-pill,
+.dashboard .navbar .emergency-alert-btn,
+.dashboard .navbar .navbar-profile,
+.dashboard .navbar .navbar-icon-btn {
+  height:36px;
+  box-sizing:border-box;
+}
+.dashboard .navbar .demo-session-pill {
+  display:inline-flex;
+  align-items:center;
+}
+@media (max-width:700px) {
+  .dashboard .navbar .demo-session-pill { display:none; }
+}
